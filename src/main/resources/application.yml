@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: kafka-producer-service
+  kafka:
+    bootstrap-servers: localhost:19092,localhost:19093,localhost:19094
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 1
+        batch.size: 16384
+        spring.json.trusted.packages: "*"
+    admin:
+      auto-create: true
+      properties:
+        default.replication.factor: 3
+        num.partitions: 3
+
+server:
+  port: 8082
+
+kafka:
+  topics:
+    string-topic: student
+    json-topic: json-messages
